@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_oto" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.oto</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_tryoto_order"
+                        string="Create Tryoto Order"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'done' or tryoto_order_id or shipment_method != 'oto'"/>
+                <button name="action_test_brand_id"
+                        string="Test Brand ID"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="tryoto_order_id"/>
+                <button name="action_clear_delivery_option_id"
+                        string="Clear Delivery Option ID"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not oto_delivery_option_id"
+                        confirm="This will clear the stored delivery option ID. The order will be created without shipment. Continue?"/>
+            </xpath>
+            <xpath expr="//group[@name='carrier_data']" position="inside">
+                <label for="shipment_method"/>
+                <div name="shipment_method">
+                    <field name="shipment_method" widget="radio"/>
+                </div>
+                <label for="oto_delivery_option_id" string="Delivery Option Id"/>
+                <div>
+                    <field name="oto_delivery_option_id" class="oe_inline"/>
+                </div>
+                <label for="tryoto_order_id"/>
+                <div>
+                    <field name="tryoto_order_id" readonly="1" invisible="not tryoto_order_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

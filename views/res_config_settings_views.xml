@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.oto</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="OTO Shipping" string="OTO Shipping" name="sdm_oto_shipping_integration" icon="/sdm_oto_shipping_integration/static/description/icon.png">
+                    <block title="OTO Shipping Configuration" name="oto_shipping_setting_container">
+                        <setting id="oto_shipping_credentials" title="API Credentials" help="Configure your OTO Shipping API credentials. You can use either Username/Password OR Refresh Token for authentication.">
+                            <div class="alert alert-info" role="alert">
+                                <strong>Authentication Options:</strong><br/>
+                                • Use Username/Password to get initial tokens<br/>
+                                • Or use Refresh Token if you already have one
+                            </div>
+                            <div class="row">
+                                <label for="oto_api_username" class="col-3 o_light_label" string="Username"/>
+                                <field name="oto_api_username" placeholder="Enter your OTO username or email"/>
+                            </div>
+                            <div class="row">
+                                <label for="oto_api_password" class="col-3 o_light_label" string="Password"/>
+                                <field name="oto_api_password" password="True" placeholder="Enter your OTO password"/>
+                            </div>
+                            <div class="row">
+                                <label for="oto_refresh_token" class="col-3 o_light_label" string="Refresh Token"/>
+                                <field name="oto_refresh_token" placeholder="Enter your refresh token (optional if using username/password)"/>
+                            </div>
+                            <div class="row">
+                                <label for="oto_brand_id" class="col-3 o_light_label" string="Brand ID"/>
+                                <field name="oto_brand_id" placeholder="Enter your Tryoto Brand ID" required="1"/>
+                                <div class="text-muted">Required for creating orders in Tryoto</div>
+                            </div>
+                            <div class="row">
+                                <label for="oto_test_mode" class="col-3 o_light_label" string="Test Mode"/>
+                                <field name="oto_test_mode"/>
+                                <div class="text-muted">Enable to use staging/test environment</div>
+                            </div>
+                            <div class="row">
+                                <label for="oto_api_base_url" class="col-3 o_light_label" string="Production URL"/>
+                                <field name="oto_api_base_url" placeholder="https://api.tryoto.com/rest/v2"/>
+                            </div>
+                            <div class="row" invisible="not oto_test_mode">
+                                <label for="oto_test_api_base_url" class="col-3 o_light_label" string="Test URL"/>
+                                <field name="oto_test_api_base_url" placeholder="https://staging-api.tryoto.com/rest/v2"/>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-3"></div>
+                                <button name="action_check_connection" 
+                                        string="Test Connection" 
+                                        type="object" 
+                                        class="btn-primary"
+                                        invisible="not oto_refresh_token and (not oto_api_username or not oto_api_password)"/>
+                                <button name="action_refresh_tryoto_token" 
+                                        string="Refresh Token" 
+                                        type="object" 
+                                        class="btn-secondary ml-2"
+                                        invisible="not oto_refresh_token"/>
+                                <div class="text-muted ml-2">Provide either refresh token or username/password to test</div>
+                            </div>
+                        </setting>
+                        
+                        <setting id="oto_webhook_settings" title="Webhook Configuration" help="Configure webhooks to receive updates from Tryoto">
+                            <div class="alert alert-warning" role="alert">
+                                <strong>Webhook Setup:</strong><br/>
+                                Configure this webhook URL in your Tryoto dashboard to receive order updates automatically.<br/>
+                                You can do this manually or use the "Register Webhook" button below.
+                            </div>
+                            <div class="row">
+                                <label for="oto_webhook_url" class="col-3 o_light_label" string="Webhook URL"/>
+                                <field name="oto_webhook_url" readonly="1"/>
+                            </div>
+                            <div class="row">
+                                <label for="oto_webhook_secret" class="col-3 o_light_label" string="Webhook Secret"/>
+                                <field name="oto_webhook_secret" password="True"/>
+                                <button name="action_generate_webhook_secret" 
+                                        string="Generate" 
+                                        type="object" 
+                                        class="btn-link"
+                                        invisible="oto_webhook_secret"/>
+                            </div>
+                            <div class="row">
+                                <label for="oto_webhook_auth_key" class="col-3 o_light_label" string="Auth Key"/>
+                                <field name="oto_webhook_auth_key" password="True"/>
+                                <button name="action_generate_webhook_auth_key" 
+                                        string="Generate" 
+                                        type="object" 
+                                        class="btn-link"
+                                        invisible="oto_webhook_auth_key"/>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-3"></div>
+                                <button name="action_register_webhook" 
+                                        string="Register Webhook with OTO" 
+                                        type="object" 
+                                        class="btn-primary"/>
+                                <div class="text-muted ml-2">Automatically registers this webhook URL in your OTO account</div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

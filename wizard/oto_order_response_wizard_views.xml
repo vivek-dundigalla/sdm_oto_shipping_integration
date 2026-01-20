@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_oto_order_response_wizard_form" model="ir.ui.view">
+        <field name="name">oto.order.response.wizard.form</field>
+        <field name="model">oto.order.response.wizard</field>
+        <field name="arch" type="xml">
+            <form string="OTO Order" class="o_form_dialog">
+                <sheet>
+                    <div class="alert alert-success" role="alert" style="margin-top: 12px;">
+                        <field name="message" readonly="1" nolabel="1"/>
+                    </div>
+                    <group col="2">
+                        <field name="oto_id" string="OTO ID" readonly="1" widget="copy_clipboard"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

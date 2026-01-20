@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_tryoto" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.tryoto</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Button removed as per user request -->
+            <!--
+            <xpath expr="//header" position="inside">
+                <button name="action_create_tryoto_order" 
+                        string="Create Tryoto Order" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="state not in ['sale', 'done'] or tryoto_order_id"/>
+            </xpath>
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="tryoto_order_id" readonly="1" invisible="not tryoto_order_id"/>
+                <div invisible="not tryoto_order_id" alert="success" style="margin: 5px 0;">
+                    <strong>✅ Tryoto Integration:</strong> Order successfully submitted to Tryoto
+                </div>
+            </xpath>
+            -->
+        </field>
+    </record>
+</odoo>
