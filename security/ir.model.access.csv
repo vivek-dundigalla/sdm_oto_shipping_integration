@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_oto_order_response_wizard,oto.order.response.wizard,model_oto_order_response_wizard,base.group_user,1,1,1,1
+access_tryoto_order,tryoto.order,model_tryoto_order,base.group_user,1,1,1,1
+access_tryoto_order_line,tryoto.order.line,model_tryoto_order_line,base.group_user,1,1,1,1

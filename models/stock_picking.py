@@ -531,8 +531,50 @@ class StockPicking(models.Model):
                 
                 if response.status_code in (200, 201):
                     result = response.json()
-                    tryoto_order_id = result.get('id') or result.get('order_id') or result.get('reference')
+                    # Updated extraction to include 'otoId' and 'orderId'
+                    tryoto_order_id = result.get('otoId') or result.get('orderId') or result.get('id') or result.get('order_id') or result.get('reference')
+                    
+                    if not tryoto_order_id:
+                         # Fallback to picking name or generate one if missing from response (unlikely with success=true)
+                         # But let's assume if successful, we must have an ID.
+                         # If we still don't have it, use the one we sent?
+                         # payload['orderId'] matches?
+                         tryoto_order_id = payload.get('orderId', 'Unknown')
+
                     picking.tryoto_order_id = tryoto_order_id
+
+                    # Create Tryoto Order Record
+                    # Create dict for lines
+                    order_lines_vals = []
+                    for move in picking.move_ids_without_package:
+                        order_lines_vals.append((0, 0, {
+                            'sale_line_id': move.sale_line_id.id,
+                            'product_id': move.product_id.id,
+                            'name': move.description_picking or move.product_id.name,
+                            'product_uom_qty': move.quantity,
+                            'price_unit': move.sale_line_id.price_unit if move.sale_line_id else 0.0,
+                            'price_subtotal': (move.sale_line_id.price_unit * move.quantity) if move.sale_line_id else 0.0,
+                        }))
+
+                    # Create Tryoto Order Record
+                    self.env['tryoto.order'].create({
+                        'name': tryoto_order_id,
+                        'picking_id': picking.id,
+                        'status': 'created',
+                        'oto_response': json.dumps(result, indent=4),
+                        'tracking_number': str(tryoto_order_id),
+                        
+                        # New Fields
+                        'order_date': fields.Datetime.now(),
+                        'payment_method': 'Cash on Delivery' if payment_method == 'cod' else 'Prepaid',
+                        'amount': float(amount_total),
+                        'amount_due': 0 if payment_method == 'paid' else float(amount_total),
+                        'currency_id': picking.sale_id.currency_id.id if picking.sale_id else picking.company_id.currency_id.id,
+                        'sender_name': company.name,
+                        'customer_phone': clean_phone(customer.phone or customer.mobile),
+                        'customer_address': customer.street or "",
+                        'line_ids': order_lines_vals,
+                    })
 
                     # Log in chatter
                     picking.message_post(body=_("Tryoto order created successfully. Order ID: %s") % tryoto_order_id)

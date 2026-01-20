@@ -154,7 +154,7 @@ class DeliveryCarrier(models.Model):
                     else:
                         raise e
 
-                order_id = response.get('orderId')
+                order_id = response.get('otoId') or response.get('orderId') or response.get('id') or response.get('order_id')
                 if not order_id:
                      # Sometimes error messages come in different formats
                      msg = response.get('message') or response.get('error') or str(response)

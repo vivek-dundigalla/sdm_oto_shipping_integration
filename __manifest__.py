@@ -16,6 +16,7 @@
         'security/ir.model.access.csv',
         'views/res_config_settings_views.xml',
         'views/stock_picking_views.xml',
+        'views/oto_order_views.xml',
         # 'views/sale_order_views.xml',
         'wizard/oto_order_response_wizard_views.xml',
     ],
